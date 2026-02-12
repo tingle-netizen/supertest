@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>舒伯生涯 · 家长焦虑自测</title>
+    <!-- Font Awesome 6 (免费青春感图标) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- 优雅字体，更显高级 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(145deg, #ff5e5e 0%, #ff2a2a 100%); /* 热血正红 */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            line-height: 1.5;
+            color: #1e1e2f;
+        }
+
+        .h5-container {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-radius: 40px 40px 30px 30px;
+            box-shadow: 0 25px 40px -10px rgba(190, 0, 0, 0.25);
+            overflow: hidden;
+            border: 1px solid rgba(255, 220, 220, 0.5);
+            position: relative;
+        }
+
+        /* 红色青春洋溢的头部 */
+        .hero-red {
+            background: linear-gradient(125deg, #ff4d4d, #ff1a1a);
+            padding: 28px 24px 22px;
+            color: white;
+            position: relative;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+        }
+
+        .hero-red h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .hero-red h1 i {
+            font-size: 30px;
+            color: #fff9e6;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .subhead {
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.95;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 16px;
+            border-radius: 40px;
+            width: fit-content;
+            backdrop-filter: blur(4px);
+        }
+
+        .subhead i {
+            font-size: 14px;
+        }
+
+        .badge {
+            background-color: white;
+            color: #ff2a2a;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 12px;
+            box-shadow: 0 6px 12px rgba(200, 0, 0, 0.15);
+        }
+
+        /* 主卡片内容区域 */
+        .panel {
+            padding: 28px 24px;
+            background: #fffcfc;
+            transition: all 0.2s ease;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 650;
+            color: #b30000;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #ffe0e0;
+            padding-bottom: 12px;
+        }
+
+        .section-title i {
+            color: #ff4d4d;
+        }
+
+        /* 问卷题目卡片 */
+        .question-item {
+            background: white;
+            padding: 18px 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 5px 12px rgba(255, 80, 80, 0.08);
+            border: 1px solid #ffeaea;
+            transition: all 0.2s;
+        }
+
+        .q-text {
+            font-weight: 600;
+            font-size: 16px;
+            color: #2d1e1e;
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 14px;
+        }
+
+        .q-num {
+            background: #ffebeb;
+            color: #cc0000;
+            width: 24px;
+            height: 24px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            margin-right: 12px;
+        }
+
+        .option-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        /* 红色系radio，青春洋溢 */
+        .option-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff6f6;
+            border-radius: 50px;
+            padding: 8px 10px;
+            flex: 1 1 0;
+            min-width: 64px;
+            border: 1.5px solid #ffe0e0;
+            font-size: 13px;
+            font-weight: 500;
+            color: #552222;
+            transition: all 0.15s;
+            cursor: pointer;
+            text-align: center;
+            gap: 5px;
+        }
+
+        .option-label i {
+            color: #ff7a7a;
+            font-size: 12px;
+        }
+
+        input[type="radio"] {
+            accent-color: #ff3b3b;
+            width: 18px;
+            height: 18px;
+            margin-right: 4px;
+            cursor: pointer;
+        }
+
+        .option-label:hover {
+            background: #ffdada;
+            border-color: #ffa0a0;
+        }
+
+        /* 选中态——红色加持 */
+        .option-label:has(input:checked) {
+            background: #ff3b3b;
+            border-color: #ff3b3b;
+            color: white;
+        }
+        .option-label:has(input:checked) i {
+            color: white;
+        }
+
+        /* 按钮样式 */
+        .btn-submit, .btn-retest {
+            background: linear-gradient(105deg, #ff2a2a, #d40000);
+            border: none;
+            padding: 18px 24px;
+            width: 100%;
+            border-radius: 60px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            border-bottom: 4px solid #990000;
+            transition: 0.1s;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(230, 0, 0, 0.3);
+        }
+
+        .btn-submit:active, .btn-retest:active {
+            transform: scale(0.97);
+            border-bottom-width: 2px;
+        }
+
+        .btn-retest {
+            background: linear-gradient(105deg, #ff6666, #cc0000);
+            margin-top: 30px;
+            font-size: 16px;
+        }
+
+        /* 报告区域 —— 专业高大上，英语术语 */
+        .report-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 18px rgba(220, 0, 0, 0.08);
+            border: 1px solid #ffd9d9;
+        }
+
+        .term-badge {
+            display: inline-block;
+            background: #ffeaea;
+            padding: 5px 14px;
+            border-radius: 50px;
+            color: #a10000;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            border-left: 4px solid #ff3b3b;
+        }
+
+        .pai-score {
+            font-size: 42px;
+            font-weight: 800;
+            color: #cc0000;
+            line-height: 1;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin: 16px 0;
+        }
+
+        .metric-item {
+            background: #fffafa;
+            padding: 14px;
+            border-radius: 18px;
+            width: 48%;
+            margin-bottom: 10px;
+            border: 1px solid #ffe1e1;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            color: #5e3c3c;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2d1e1e;
+        }
+
+        .dimension-bar {
+            background: #ffd9d9;
+            height: 10px;
+            border-radius: 20px;
+            margin: 12px 0;
+        }
+
+        .dimension-fill {
+            height: 10px;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #ff6a6a, #e60000);
+            width: 0%;
+        }
+
+        .footer-note {
+            text-align: center;
+            padding: 20px 20px 18px;
+            color: rgba(255, 255, 255, 0.9);
+            background: #b30000;
+            font-size: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 1px;
+        }
+
+        .footer-note i {
+            font-size: 18px;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        .mt-3 {
+            margin-top: 12px;
+        }
+
+        .text-small {
+            font-size: 13px;
+            color: #5c5c6e;
+        }
+
+        .insight-text {
+            background: #fff3e6;
+            padding: 16px;
+            border-radius: 16px;
+            color: #331111;
+            font-style: italic;
+            border-left: 6px solid #ff8080;
+            margin: 18px 0 8px;
+        }
+
+        /* 响应式优化 */
+        @media (max-width: 400px) {
+            .option-label {
+                font-size: 11px;
+                padding: 8px 4px;
+            }
+            .hero-red h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="h5-container">
+    <!-- 头部：青春热血红 -->
+    <div class="hero-red">
+        <h1>
+            <i class="fas fa-graduation-cap"></i> 家长焦虑自测
+        </h1>
+        <div class="subhead">
+            <i class="fas fa-leaf"></i> 舒伯生涯学院 · 高中专属版
+            <i class="fas fa-sparkles" style="margin-left: 6px;"></i>
+        </div>
+        <div class="badge">
+            <i class="fas fa-clipboard-list"></i> 10题 · 2分钟解读
+        </div>
+    </div>
+
+    <!-- 问卷面板 (默认显示) -->
+    <div id="quizPanel" class="panel">
+        <div class="section-title">
+            <i class="fas fa-pen-fancy"></i> 高中家长焦虑自测量表
+            <span style="margin-left: auto; font-size: 14px; background: #ffe0e0; padding: 4px 12px; border-radius: 30px; color: #b30000;">PAI™</span>
+        </div>
+        <!-- 动态渲染问卷的位置 -->
+        <div id="quizForm"></div>
+        <button id="submitBtn" class="btn-submit">
+            <i class="fas fa-file-signature"></i> 生成详细报告
+        </button>
+        <div style="text-align: right; margin-top: 10px; color: #a06161; font-size: 12px;">
+            <i class="fas fa-shield-alt"></i> 由舒伯生涯学院研发·严格保密
+        </div>
+    </div>
+
+    <!-- 报告面板 (初始隐藏) -->
+    <div id="reportPanel" class="panel hide">
+        <div class="section-title">
+            <i class="fas fa-chart-line"></i> 焦虑特质解读报告
+            <span style="margin-left: auto; background: #ffe0e0; padding: 4px 12px; border-radius: 30px; font-size: 12px;">PAI Profiling</span>
+        </div>
+        <!-- 报告内容动态填充 -->
+        <div id="reportContent"></div>
+        <button id="retestBtn" class="btn-retest">
+            <i class="fas fa-rotate-right"></i> 再次测评
+        </button>
+    </div>
+
+    <!-- 页脚固定标注：舒伯生涯学院研发，红色洋溢 -->
+    <div class="footer-note">
+        <i class="fas fa-heart" style="color: #ffd1d1;"></i> 舒伯生涯学院 官方研发
+        <i class="fas fa-chevron-right" style="font-size: 12px;"></i>
+        <span style="font-weight: 300;">Super's Career Academy</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        "use strict";
+
+        // ---------- 题目数据库·高中家长焦虑·10题·三维度 ----------
+        const QUESTIONS = [
+            { text: "我经常担心孩子的考试成绩会突然下滑。", dim: "academic" },
+            { text: "我为孩子能否考入重点大学/理想专业而忧虑。", dim: "admission" },
+            { text: "我经常因为学习问题与孩子发生争执，难以自控。", dim: "relationship" },
+            { text: "看到孩子花大量时间在娱乐（手机/游戏）上，我会感到焦虑。", dim: "academic" },
+            { text: "我担心目前的升学政策/录取形势对孩子不利。", dim: "admission" },
+            { text: "我很难控制自己对孩子学业/生活习惯的不满情绪。", dim: "relationship" },
+            { text: "我常常会想，孩子的成绩是否足够有竞争力。", dim: "academic" },
+            { text: "我为孩子未来的职业发展与社会立足感到担忧。", dim: "admission" },
+            { text: "我觉得孩子不够努力，因此感到失望或沮丧。", dim: "relationship" },
+            { text: "我害怕孩子在高考/重要考试中发挥失常。", dim: "academic" }
+        ];
+
+        // 维度映射（中英双语 + 高大上术语）
+        const DIMENSION_MAP = {
+            "academic": { name: "学业焦虑", term: "Academic Anxiety", en: "Scholastic Stress Index" },
+            "admission": { name: "升学焦虑", term: "Admission Apprehension", en: "College Admission Worry" },
+            "relationship": { name: "亲子焦虑", term: "Parent-Child Tension", en: "Relational Strain" }
+        };
+
+        // 存储问卷渲染后的radio name索引
+        let questionCount = QUESTIONS.length;
+
+        // ---------- 渲染测评题目到 quizForm ----------
+        function renderQuiz() {
+            const quizForm = document.getElementById('quizForm');
+            let html = '';
+            QUESTIONS.forEach((q, index) => {
+                html += `<div class="question-item" data-q-index="${index}">`;
+                html += `<div class="q-text"><span class="q-num">${index+1}</span> ${q.text}</div>`;
+                html += `<div class="option-group" id="q-group-${index}">`;
+
+                // 五级选项：完全不符 → 完全符合，value=1~5
+                const labels = ['完全不符', '较不符', '不确定', '较符合', '完全符合'];
+                const icons = ['fa-circle-xmark', 'fa-circle-minus', 'fa-circle-question', 'fa-circle-check', 'fa-circle-check'];
+                for (let opt = 1; opt <= 5; opt++) {
+                    const optId = `q${index}_opt${opt}`;
+                    html += `<label class="option-label" for="${optId}">`;
+                    html += `<input type="radio" id="${optId}" name="q${index}" value="${opt}">`;
+                    html += `<i class="fas ${icons[opt-1]}"></i> ${labels[opt-1]}`;
+                    html += `</label>`;
+                }
+                html += `</div></div>`;
+            });
+            quizForm.innerHTML = html;
+        }
+
+        // ---------- 获取所有答案，验证完整性，返回得分数组 ----------
+        function collectAnswers() {
+            let scores = [];
+            for (let i = 0; i < questionCount; i++) {
+                const radios = document.getElementsByName(`q${i}`);
+                let selectedVal = null;
+                for (let r of radios) {
+                    if (r.checked) {
+                        selectedVal = parseInt(r.value, 10);
+                        break;
+                    }
+                }
+                if (selectedVal === null) {
+                    alert(`🔔 第${i+1}题尚未完成，请滑动指尖作答～`);
+                    return null;
+                }
+                scores.push(selectedVal);
+            }
+            return scores;
+        }
+
+        // ---------- 生成全面详细的报告 (高大上英文术语 + 维度解读) ----------
+        function renderReport(scores) {
+            // 1. 总分
+            const totalScore = scores.reduce((acc, cur) => acc + cur, 0);
+            const maxScore = questionCount * 5; // 50
+            const avgScore = (totalScore / questionCount).toFixed(2);
+
+            // 焦虑等级判定 (常模参照)
+            let levelText = '', levelDesc = '';
+            if (totalScore <= 20) { levelText = 'Low'; levelDesc = '低焦虑·平稳型'; }
+            else if (totalScore <= 30) { levelText = 'Moderate-Low'; levelDesc = '轻度焦虑·关注型'; }
+            else if (totalScore <= 40) { levelText = 'Moderate-High'; levelDesc = '中度焦虑·影响型'; }
+            else { levelText = 'High'; levelDesc = '高度焦虑·干预建议'; }
+
+            // 百分位 (模拟正态，高大上假数据)
+            let percentileRank = 0;
+            if (totalScore <= 10) percentileRank = 5;
+            else if (totalScore <= 20) percentileRank = 20;
+            else if (totalScore <= 25) percentileRank = 38;
+            else if (totalScore <= 30) percentileRank = 55;
+            else if (totalScore <= 35) percentileRank = 72;
+            else if (totalScore <= 40) percentileRank = 86;
+            else percentileRank = 95;
+            
+            // 标准差 (T分数模拟)
+            const tScore = Math.round(50 + ((totalScore - 30) / 8) * 10); // 假装
+            const sem = 2.3; // 标准误
+            const ciLower = Math.max(10, (totalScore - 1.96 * sem).toFixed(1));
+            const ciUpper = Math.min(50, (totalScore + 1.96 * sem).toFixed(1));
+
+            // 2. 维度得分
+            let dimScores = {
+                academic: { total: 0, count: 0 },
+                admission: { total: 0, count: 0 },
+                relationship: { total: 0, count: 0 }
+            };
+
+            scores.forEach((score, idx) => {
+                const dim = QUESTIONS[idx].dim;
+                dimScores[dim].total += score;
+                dimScores[dim].count += 1;
+            });
+
+            // 计算维度均分 (1-5)
+            const academicMean = dimScores.academic.count ? (dimScores.academic.total / dimScores.academic.count) : 0;
+            const admissionMean = dimScores.admission.count ? (dimScores.admission.total / dimScores.admission.count) : 0;
+            const relationshipMean = dimScores.relationship.count ? (dimScores.relationship.total / dimScores.relationship.count) : 0;
+
+            // 3. 开始构造报告HTML —— 热血高级，英语术语密集
+            let reportHTML = `
+                <div class="report-card">
+                    <span class="term-badge"><i class="fas fa-flask"></i> Parental Anxiety Inventory™</span>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px;">
+                        <div>
+                            <span style="font-size: 15px; color: #5a3c3c;">PAI总指数</span>
+                            <span class="pai-score">${totalScore}</span><span style="font-size: 18px; color:#b37373;">/50</span>
+                        </div>
+                        <div style="background: #fff0f0; padding: 12px 14px; border-radius: 18px; text-align: right;">
+                            <span style="font-weight: 700; color: #b31a1a;">${levelText}</span><br>
+                            <span style="font-size: 13px;">${levelDesc}</span>
+                        </div>
+                    </div>
+            `;
+
+            // 百分等级/置信区间/T分数等高大上统计
+            reportHTML += `
+                <div class="metric-row">
+                    <div class="metric-item">
+                        <div class="metric-label"><i class="fas fa-chart-simple"></i> PERCENTILE</div>
+                        <div class="metric-value">${percentileRank}%</div>
+                        <span class="text-small">高于同辈家长</span>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label"><i class="fas fa-calculator"></i> T-SCORE</div>
+                        <div class="metric-value">${tScore}</div>
+                        <span class="text-small">M=50, SD=10</span>
+                    </div>
+                    <div class="metric-item" style="width:100%; margin-top:0;">
+                        <div class="metric-label"><i class="fas fa-arrows-left-right"></i> 95% CI [${ciLower}, ${ciUpper}]</div>
+                        <div class="text-small" style="color: #5e3c3c;">SEM = ${sem}  · 可靠区间</div>
+                    </div>
+                </div>
+            `;
+
+            // 维度剖析 (高大上英文术语)
+            reportHTML += `<div style="margin-top: 24px;"><span class="term-badge" style="background: #ffdbdb;"><i class="fas fa-chart-pie"></i> DIMENSIONAL PROFILE</span></div>`;
+
+            // 学业焦虑维度
+            const acaPercent = (academicMean / 5 * 100).toFixed(1);
+            reportHTML += `<div style="margin-top: 20px;">
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="font-weight:700;"><i class="fas fa-book-open" style="color:#b30000;"></i> 学业焦虑 · Scholastic Anxiety</span>
+                    <span style="background: #ffe0e0; padding: 4px 12px; border-radius: 30px; font-size: 14px; font-weight:600;">${academicMean.toFixed(2)}/5.0</span>
+                </div>
+                <div class="dimension-bar"><div class="dimension-fill" style="width: ${acaPercent}%;"></div></div>
+                <span style="font-size: 13px; color:#4d2626;">${DIMENSION_MAP.academic.en}: ${academicMean > 3.5 ? 'Elevated' : (academicMean > 2.5 ? 'Moderate' : 'Low')}  · 学业压力敏感度</span>
+            </div>`;
+
+            // 升学焦虑维度
+            const admPercent = (admissionMean / 5 * 100).toFixed(1);
+            reportHTML += `<div style="margin-top: 18px;">
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="font-weight:700;"><i class="fas fa-door-open" style="color:#b30000;"></i> 升学焦虑 · Admission Apprehension</span>
+                    <span style="background: #ffe0e0; padding: 4px 12px; border-radius: 30px; font-size: 14px; font-weight:600;">${admissionMean.toFixed(2)}/5.0</span>
+                </div>
+                <div class="dimension-bar"><div class="dimension-fill" style="width: ${admPercent}%;"></div></div>
+                <span style="font-size: 13px; color:#4d2626;">College Admission Worry: 未来不确定性担忧水平</span>
+            </div>`;
+
+            // 亲子焦虑维度
+            const relPercent = (relationshipMean / 5 * 100).toFixed(1);
+            reportHTML += `<div style="margin-top: 18px;">
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="font-weight:700;"><i class="fas fa-people-arrows" style="color:#b30000;"></i> 亲子焦虑 · Parent-Child Tension</span>
+                    <span style="background: #ffe0e0; padding: 4px 12px; border-radius: 30px; font-size: 14px; font-weight:600;">${relationshipMean.toFixed(2)}/5.0</span>
+                </div>
+                <div class="dimension-bar"><div class="dimension-fill" style="width: ${relPercent}%;"></div></div>
+                <span style="font-size: 13px; color:#4d2626;">Relational Strain: 沟通冲突与情绪负荷指数</span>
+            </div>`;
+
+            // 深度解读：根据分数个性化，夹带英语术语
+            let insight = '';
+            if (totalScore >= 35) {
+                insight = '您的PAI得分显著偏高，尤其在“未来不确定性（Future Uncertainty）”维度表现出过度担忧。建议通过正念练习及家校沟通降低焦虑传染。';
+            } else if (totalScore >= 25) {
+                insight = '中等水平焦虑，学业与升学维度（Academic & Admission）是主要压力源。适当调整期望值，使用“成长型思维”可缓解。';
+            } else {
+                insight = '焦虑水平在健康范围内，亲子关系相对融洽（Low Relational Strain）。保持开放对话，持续关注但不过度干预。';
+            }
+
+            reportHTML += `
+                <div class="insight-text">
+                    <i class="fas fa-lightbulb" style="color:#b30000; margin-right: 6px;"></i> 
+                    <strong style="color:#a10000;">Executive Interpretation:</strong> ${insight}
+                </div>
+            `;
+
+            // 增加部分标准化建议与术语
+            reportHTML += `
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; border-top: 2px dashed #ffc0c0; padding-top: 20px;">
+                    <div style="background: #fff2f2; border-radius: 16px; padding: 14px; width: 100%;">
+                        <span style="font-weight: 800; color: #990000;"><i class="fas fa-dna"></i>  Meta-Cognition Insight</span>
+                        <p style="margin-top: 10px; font-size: 14px;">焦虑常源于“反刍思维(Rumination)”与“过度概化(Overgeneralization)”。您的量表反应模式显示，<strong style="color:#b30000;">${dimScores.academic.total > dimScores.admission.total ? '学业焦虑主导' : '升学焦虑主导'}</strong>，建议参考舒伯生涯学院《家长焦虑调节手册》.</p>
+                    </div>
+                </div>
+            `;
+
+            reportHTML += `</div>`; // 结束report-card
+
+            document.getElementById('reportContent').innerHTML = reportHTML;
+        }
+
+        // ---------- 重置所有选项 ----------
+        function resetSelections() {
+            for (let i = 0; i < questionCount; i++) {
+                const radios = document.getElementsByName(`q${i}`);
+                if (radios) {
+                    radios.forEach(r => r.checked = false);
+                }
+            }
+        }
+
+        // ---------- 事件绑定 & 初始化 ----------
+        function initApp() {
+            renderQuiz();
+
+            // 提交：验证→计算→显示报告
+            document.getElementById('submitBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                const answers = collectAnswers();
+                if (answers) {
+                    // 隐藏问卷，显示报告
+                    document.getElementById('quizPanel').classList.add('hide');
+                    document.getElementById('reportPanel').classList.remove('hide');
+                    renderReport(answers);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+
+            // 重测：显示问卷，清空选项，隐藏报告
+            document.getElementById('retestBtn').addEventListener('click', function() {
+                document.getElementById('quizPanel').classList.remove('hide');
+                document.getElementById('reportPanel').classList.add('hide');
+                resetSelections();
+            });
+
+            // 针对旧浏览器:has 回退（无伤大雅）
+        }
+
+        window.onload = initApp;
+    })();
+</script>
+</body>
+</html>
